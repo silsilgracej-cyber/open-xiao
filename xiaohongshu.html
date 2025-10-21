@@ -1,0 +1,33 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Xiaohongshu</title>
+<script>
+(function(){
+  var iosStore = "https://apps.apple.com/app/id741292507";
+  var androidStore = "https://play.google.com/store/apps/details?id=com.xingin.xhs";
+  var scheme = "xiaohongshu://";
+
+  var ua = navigator.userAgent || "";
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+  if(isAndroid){
+    var intent =
+      "intent://open#Intent;scheme=xiaohongshu;package=com.xingin.xhs;" +
+      "S.browser_fallback_url=" + encodeURIComponent(androidStore) + ";end";
+    window.location.href = intent;
+    return;
+  }
+
+  if(isIOS){
+    var now = Date.now();
+    window.location = scheme;
+    setTimeout(function(){
+      if(Date.now() - now < 1500) window.location = iosStore;
+    }, 1200);
+    return;
+  }
+
+  window.location.href = "https://www.xiaohongshu.com/";
+})();
+</script>
